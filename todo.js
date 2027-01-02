@@ -1,5 +1,12 @@
 
+//以後改檔案以後，在終端機程式碼打下下面，就可以同步更新git
+//git add .
+//git commit -m "本次修改內容"
+//git push
 
+// 查看狀態及歷史版本(在終端機輸入)
+//git status
+//git log --oneline
 const http = require("http");
 
 const {v4:uuidv4} = require("uuid");
@@ -190,7 +197,8 @@ const reqListener = (req, res) =>{
 
 const server = http.createServer(reqListener);
 
-server.listen(3005, ()=>{
+const port = process.env.PORT || 3005;
+server.listen(port, "0.0.0.0", ()=>{
 
     console.log("server is running in 127.0.0.1:3005");
 });
